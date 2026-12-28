@@ -80,6 +80,9 @@ body:not(.touch) .to,body.touch .nt{display:none!important}
 .touch #custom .bar .primary{min-width:110px}.touch #custom .bar button{padding:0 14px}.touch #custom .bar{flex-wrap:nowrap}
 .touch .card .bar button{white-space:nowrap}
 @media(orientation:landscape) and (max-width:700px){.touch .vs{grid-template-columns:1fr 1fr 1.5fr}.touch .card .bar button{font-size:14px}.touch #score{width:180px}.touch #fps{left:calc(var(--l) + 188px)}.touch #right{top:calc(var(--t) + 50px);right:calc(var(--r) + 110px)}.touch #banner{max-width:270px}.touch #bt{font-size:21px}}
+#tveil{position:absolute;inset:0;background:#070d1699;z-index:1;touch-action:none}#tsay{grid-column:1/-1;font-size:18px;text-align:center;padding:2px 0 4px}#tshots{z-index:3}#tpad .edit{outline:3px solid var(--hot);outline-offset:2px}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:460px}
+@media(orientation:portrait) and (max-width:760px){.touch #serve,.touch #replay{bottom:calc(var(--b) + 226px)}.touch #ap0{bottom:calc(var(--b) + 226px)}}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#070d16"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Squash Pro"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head><body>
 <canvas id="view"></canvas><div id="load">Loading Squash Pro 3D</div>
@@ -88,7 +91,7 @@ body:not(.touch) .to,body.touch .nt{display:none!important}
 <div id="pick" class="sheet" hidden><h1 id="pickt"></h1><div class="body" id="pickb"></div><div class="bar"><button data-go="back">Back</button><button class="primary" data-go="choose">Select</button></div></div>
 <div id="custom" hidden><h1 id="cust">Your player</h1><div id="customb"></div><p class="note">Drag the player to turn them, <span class="nt">scroll</span><span class="to">pinch</span> to zoom. Changes save as you go.</p><div class="bar"><button class="primary" data-go="back">Done</button><button data-go="turn">Turn</button><button data-go="random">Random look</button></div></div>
 <div id="settings" class="sheet" hidden><h1>Settings</h1><div class="body" id="settingsb"></div><div class="bar"><button class="primary" data-go="back">Done</button></div></div>
-<div id="help" class="sheet" hidden><h1>Controls</h1><div class="body"><table class="to"><tr><td>Run</td><td>Put your left thumb anywhere on the left side and slide</td></tr><tr><td>Sprint</td><td>Slide the same thumb further out. The ring turns yellow</td></tr><tr><td>Hit</td><td>Tap Hit. Hold it for more power</td></tr><tr><td>Serve</td><td>Hold Serve, then let go in the light zone</td></tr><tr><td>Choose a shot</td><td>Drive, Cross, Drop and Lob are around Hit. The button above them shows your shot and opens all ten</td></tr><tr><td>Appeal to the referee</td><td>The button on the right, when it lights up</td></tr><tr><td>Camera and pause</td><td>View and the pause sign, top right</td></tr></table><table class="nt"><tr><th></th><th>Player 1</th><th>Player 2</th><th>Gamepad</th></tr><tr><td>Move</td><td>W A S D, or arrows alone</td><td>Arrow keys</td><td>Left stick</td></tr><tr><td>Swing</td><td>Space</td><td>Enter</td><td>A</td></tr><tr><td>Serve: hold, then release</td><td>Space</td><td>Enter</td><td>X</td></tr><tr><td>Next shot</td><td>Q, or 1 to 0 to pick</td><td>Right Ctrl or ,</td><td>B or RB, LB for previous</td></tr><tr><td>Sprint</td><td>Left Shift</td><td>/</td><td>RT</td></tr><tr><td>Appeal to the referee</td><td>R</td><td>.</td><td>Y</td></tr></table><p class="note nt">C changes the camera, V replays the last rally, F is full screen, Esc pauses. If Windows asks about Sticky Keys while you play, choose No.</p><h2>Appeals</h2><p>The referee does not decide lets until someone asks. If the other player is in your way, appeal before you hit: the referee answers let, stroke or no let. After you lose a point to a call such as out or tin, the same <span class="nt">key</span><span class="to">button</span> challenges it and shows a replay. You have one challenge in each game and keep it if you are right.</p><h2>How to hit well</h2><p><span class="nt">Press swing</span><span class="to">Tap Hit</span> as the shrinking yellow ring closes. Hold a direction while you swing to aim. Hold <span class="nt">the swing key</span><span class="to">Hit</span> for more power. If you hold no direction, your player runs to the ball on their own; Settings has more or less help.</p></div><div class="bar"><button class="primary" data-go="back">Done</button></div></div>
+<div id="help" class="sheet" hidden><h1>Controls</h1><div class="body"><table class="to"><tr><td>Run</td><td>Put your left thumb anywhere on the left side and slide</td></tr><tr><td>Sprint</td><td>Slide the same thumb further out. The ring turns yellow</td></tr><tr><td>Hit</td><td>Tap Hit. Hold it for more power</td></tr><tr><td>Serve</td><td>Hold Serve, then let go in the light zone</td></tr><tr><td>Choose a shot</td><td>Tap one of the four around Hit, or the button above them for all ten. Touch and hold one of the four to put another shot there</td></tr><tr><td>Appeal to the referee</td><td>The button on the right, when it lights up</td></tr><tr><td>Camera and pause</td><td>View and the pause sign, top right</td></tr></table><table class="nt"><tr><th></th><th>Player 1</th><th>Player 2</th><th>Gamepad</th></tr><tr><td>Move</td><td>W A S D, or arrows alone</td><td>Arrow keys</td><td>Left stick</td></tr><tr><td>Swing</td><td>Space</td><td>Enter</td><td>A</td></tr><tr><td>Serve: hold, then release</td><td>Space</td><td>Enter</td><td>X</td></tr><tr><td>Next shot</td><td>Q, or 1 to 0 to pick</td><td>Right Ctrl or ,</td><td>B or RB, LB for previous</td></tr><tr><td>Sprint</td><td>Left Shift</td><td>/</td><td>RT</td></tr><tr><td>Appeal to the referee</td><td>R</td><td>.</td><td>Y</td></tr></table><p class="note nt">C changes the camera, V replays the last rally, F is full screen, Esc pauses. If Windows asks about Sticky Keys while you play, choose No.</p><h2>Appeals</h2><p>The referee does not decide lets until someone asks. If the other player is in your way, appeal before you hit: the referee answers let, stroke or no let. After you lose a point to a call such as out or tin, the same <span class="nt">key</span><span class="to">button</span> challenges it and shows a replay. You have one challenge in each game and keep it if you are right.</p><h2>How to hit well</h2><p><span class="nt">Press swing</span><span class="to">Tap Hit</span> as the shrinking yellow ring closes. Hold a direction while you swing to aim. Hold <span class="nt">the swing key</span><span class="to">Hit</span> for more power. If you hold no direction, your player runs to the ball on their own; Settings has more or less help.</p></div><div class="bar"><button class="primary" data-go="back">Done</button></div></div>
 <div id="result" class="sheet" hidden><h1 id="rt"></h1><div id="rs"></div><table id="rtab"></table><div class="bar"><button class="primary" data-go="again">Rematch</button><button data-go="menu">Main menu</button><button data-go="replay">Watch last rally</button></div></div>
 <div id="hud" hidden><div id="score"><div class="row" id="row0"><i id="s0"></i><img id="f0" alt=""><b id="n0"></b><u id="g0"></u><s id="p0"></s></div><div class="stam" id="st0"><i id="sb0"></i></div><div class="row" id="row1"><i id="s1"></i><img id="f1" alt=""><b id="n1"></b><u id="g1"></u><s id="p1"></s></div><div class="stam" id="st1"><i id="sb1"></i></div><span id="tag"></span></div>
 <div id="right"><div id="speed"></div><div id="rally"></div></div><div id="shots"></div><div id="p2shot" hidden></div><div id="banner" role="status"><div id="bt"></div><div id="bs"></div></div><div id="hint"></div><button class="ap" id="ap0" tabindex="-1" hidden></button><button class="ap" id="ap1" tabindex="-1" hidden></button><div class="fb" id="fb0"></div><div class="fb" id="fb1"></div><div id="replay" hidden>Replay. Swing to skip</div><div id="serve" hidden><span id="sk"></span><div id="meter"><i id="sm"></i><em></em></div></div></div>
@@ -5694,7 +5697,7 @@ function quadMesh(a, b, c, d, mat, ru = 1, rv = 1, shade) {
 class Court {
   constructor(scene, style, quality) {
     this.root = new THREE.Group(); scene.add(this.root); this.scene = scene; this.style = style; this.v = VENUES[style]; this.quality = quality; this.time = { value: 0 }; this.excite = { value: 0 }; scene.background = new THREE.Color(this.v.bg);
-    this.b = new Batch(); this.floor(); this.walls(); this.lines(); [this.club, this.arena, this.arena, this.academy][style].call(this); this.add(this.b.mesh());
+    this.b = new Batch(); this.hb = new Batch(); this.floor(); this.walls(); this.lines(); [this.club, this.arena, this.arena, this.academy][style].call(this); this.add(this.b.mesh()); this.overhead = this.add(this.hb.mesh()); // beams and lamps, hidden when the camera is above them
   }
   add(m, order) { if (order !== undefined) m.renderOrder = order; m.matrixAutoUpdate = false; m.updateMatrix(); this.root.add(m); if (order !== 9 && order !== 2 && !m.isInstancedMesh) m.layers.enable(1); return m; }
   dispose() { this.scene.remove(this.root); this.root.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.userData.own && o.material.map) o.material.map.dispose(); o.material.dispose(); } }); }
@@ -5781,12 +5784,12 @@ class Court {
   }
   club() {
     this.slab('#5a4836'); this.surround('#4a3c30', '#d9d1c2', '#bdb4a5', 6.6); const b = this.b, W = COURT.W, L = COURT.L, m = new THREE.MeshBasicMaterial({ map: texture('brick', true), color: '#8d7d72' });
-    for (const x of [-1.7, 1.7]) for (const z of [2, 5, 8]) b.box(0.5, 0.05, 1.7, x, 6.5, z, '#fff6e6', true); for (const z of [0.4, 3.5, 6.5, 9.4]) b.box(W * 2 + 12, 0.24, 0.16, 0, 6.35, z, '#5c4431');
+    for (const x of [-1.7, 1.7]) for (const z of [2, 5, 8]) this.hb.box(0.5, 0.05, 1.7, x, 6.5, z, '#fff6e6', true); for (const z of [0.4, 3.5, 6.5, 9.4]) this.hb.box(W * 2 + 12, 0.24, 0.16, 0, 6.35, z, '#5c4431');
     for (const s of [-1, 1]) { const a = Math.min(s * (W + 0.24), s * 15), c = Math.max(s * (W + 0.24), s * 15); this.add(quadMesh([a, 0, L + 0.05], [c, 0, L + 0.05], [c, 6.6, L + 0.05], [a, 6.6, L + 0.05], m, 6, 3.4)); }
     b.quad([-3.5, 5.6, -0.1], [3.5, 5.6, -0.1], [3.5, 6.6, -0.1], [-3.5, 6.6, -0.1], '#5c4431'); this.sign('HERITAGE CLUB', 0, 5.95, -0.05, 0.42, '#e9d9b8');
   }
   academy() {
-    this.slab('#4c585e'); this.surround('#33474d', '#ccd4d8', '#d5dbde', 7.2); const b = this.b, W = COURT.W, L = COURT.L; for (const x of [-2, 0, 2]) for (const z of [2.5, 6.5]) b.box(0.35, 0.05, 2.6, x, 7, z, '#ffffff', true);
+    this.slab('#4c585e'); this.surround('#33474d', '#ccd4d8', '#d5dbde', 7.2); const b = this.b, W = COURT.W, L = COURT.L; for (const x of [-2, 0, 2]) for (const z of [2.5, 6.5]) this.hb.box(0.35, 0.05, 2.6, x, 7, z, '#ffffff', true);
     for (const s of [-1, 1]) { const a = Math.min(s * (W + 0.22), s * 14), c = Math.max(s * (W + 0.22), s * 14); b.quad([a, 0, L + 0.05], [c, 0, L + 0.05], [c, 7.2, L + 0.05], [a, 7.2, L + 0.05], '#cfd6da', [0.8, 0.8, 1, 1]); b.box(6, 0.9, 0.04, s * 7.2, 2.2, L + 0.09, '#1f7d74', true); this.sign(s > 0 ? 'IMPROVE' : 'TRAIN', s * 7.2, 2.2, L + 0.13, 0.7, '#ffffff'); }
     b.quad([-3.5, 5.6, -0.1], [3.5, 5.6, -0.1], [3.5, 7.2, -0.1], [-3.5, 7.2, -0.1], '#1f7d74'); this.logo(0, 6.6, -0.05, 0.6); this.sign('TRAINING ACADEMY', 0, 5.96, -0.05, 0.36, '#c5ece6');
   }
@@ -5799,7 +5802,7 @@ class Court {
     this.crowd(seats, [0.35, 0.6, 0.9][this.quality], 0.5); const led = '#' + new THREE.Color(v.accent).multiplyScalar(0.12).getHexString(); let i = 0; const ads = ['NR VENTURES', 'SQUASH PRO 3D', 'NR ACADEMY', 'CHAMPIONSHIP SERIES'], ad = (x, z, ry) => { const t = ads[i++ % 4]; t === 'NR VENTURES' ? this.logo(x, 0.42, z, 0.42, ry) : this.sign(t, x, 0.42, z, 0.5, '#ffffff', ry); };
     for (const x of [-6.6, 6.6]) { b.box(5.6, 0.62, 0.08, x, 0.42, -1.6, led, true); ad(x, -1.55, 0); } for (const s of [-1, 1]) for (const z of [2.4, 7.4]) { b.box(0.08, 0.62, 4.4, s * (W + 1.9), 0.42, z, led, true); ad(s * (W + 1.85), z, -s * Math.PI / 2); }
     const sy = final ? 6.9 : 6, bz = final ? -10.1 : -8.5; b.box(9.5, 1.7, 0.12, 0, sy, bz - 0.1, led, true); this.logo(0, sy + 0.24, bz, 0.8); this.sign(final ? 'CHAMPIONSHIP ARENA' : 'GLASS PAVILION', 0, sy - 0.5, bz, 0.56, '#ffffff');
-    for (const z of [0.5, 9]) { b.box(11, 0.14, 0.14, 0, 8.2, z, '#2b3240'); for (const x of [-4.4, -2.6, -0.9, 0.9, 2.6, 4.4]) b.box(0.34, 0.1, 0.34, x, 8.08, z, '#f7fbff', true); }
+    for (const z of [0.5, 9]) { this.hb.box(11, 0.14, 0.14, 0, 8.2, z, '#2b3240'); for (const x of [-4.4, -2.6, -0.9, 0.9, 2.6, 4.4]) this.hb.box(0.34, 0.1, 0.34, x, 8.08, z, '#f7fbff', true); }
   }
   crowd(seats, keep, bright) {
     let sd = 11; const r = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }, list = seats.filter(() => r() < keep); if (!list.length) return; const p = [], n = [], sk = [];
@@ -5947,14 +5950,15 @@ class Engine {
 <script>
 // Touch controls for phones and tablets. Nothing here runs on a computer with a mouse.
 const TOUCH = matchMedia('(pointer: coarse)').matches && navigator.maxTouchPoints > 0;
+const COURT_EDGE = [[-3.2, 4.75, 0], [3.2, 4.75, 0], [-3.2, 0, 9.75], [3.2, 0, 9.75]];
 const Touch = {
   x: 0, z: 0, sprint: false, stick: -1, hit: -1, serving: null,
-  QUICK: [[0, 'Drive'], [1, 'Cross'], [2, 'Drop'], [4, 'Lob']],
+  NAMES: ['Drive', 'Cross', 'Drop', 'Boast', 'Lob', 'Volley', 'Defend', 'Attack', 'Kill', 'High'], slot: -1, sy: 0, box: null,
   init() {
     if (!TOUCH) return; document.body.classList.add('touch'); const $ = id => document.getElementById(id), stop = e => { if (e.cancelable) e.preventDefault(); };
     $('hud').insertAdjacentHTML('beforeend', `<div id="tzone"></div><div id="tstick"><i></i></div><button id="tcam" tabindex="-1">View</button><button id="tpause" tabindex="-1" aria-label="Pause"><i></i><i></i></button>
-      <div id="tpad"><button id="thit" tabindex="-1">Hit</button>${this.QUICK.map(([k, n], i) => `<button class="tq" id="tq${i}" data-k="${k}" tabindex="-1">${n}</button>`).join('')}<button id="tmore" tabindex="-1"></button></div>
-      <div id="tshots" hidden>${SHOTS.map((s, k) => `<button data-k="${k}" tabindex="-1">${s.name}</button>`).join('')}</div>`);
+      <div id="tpad"><button id="thit" tabindex="-1">Hit</button>${opts.quick.map((k, i) => `<button class="tq" id="tq${i}" data-i="${i}" data-k="${k}" tabindex="-1">${this.NAMES[k]}</button>`).join('')}<button id="tmore" tabindex="-1"></button></div>
+      <div id="tveil" hidden></div><div id="tshots" hidden><p id="tsay" hidden></p>${SHOTS.map((s, k) => `<button data-k="${k}" tabindex="-1">${s.name}</button>`).join('')}</div>`);
     const zone = $('tzone'), base = $('tstick'), knob = base.firstChild, R = 46; let ox = 0, oy = 0;
     const move = e => {
       let dx = e.clientX - ox, dy = e.clientY - oy; const l = Math.hypot(dx, dy), far = l > R * 1.3;
@@ -5969,7 +5973,12 @@ const Touch = {
     const hit = $('thit'), up = e => { if (e.pointerId !== this.hit) return; this.hit = -1; hit.classList.remove('on'); action(0, 'swing', false); };
     hit.addEventListener('pointerdown', e => { if (this.hit >= 0) return; this.shots(false); this.hit = e.pointerId; hit.setPointerCapture(e.pointerId); hit.classList.add('on'); action(0, 'swing', true); });
     for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) hit.addEventListener(t, up);
-    for (const id of ['tpad', 'tshots']) $(id).addEventListener('pointerdown', e => { const b = e.target.closest('[data-k]'); if (!b || !match) return; pick(0, +b.dataset.k); this.shots(false); });
+    // Tap a shot button to use that shot. Touch and hold it to put another shot there; the match waits meanwhile.
+    let wait = 0; const letGo = () => clearTimeout(wait);
+    $('tpad').addEventListener('pointerdown', e => { const b = e.target.closest('.tq'); if (!b || !match) return; pick(0, +b.dataset.k); this.shots(false); letGo(); wait = setTimeout(() => { if (mode === 'game' && !paused && !replay) this.change(+b.dataset.i); }, 500); });
+    for (const t of ['pointerup', 'pointercancel']) addEventListener(t, letGo);
+    $('tshots').addEventListener('pointerdown', e => { const b = e.target.closest('[data-k]'); if (!b || !match) return; const k = +b.dataset.k; if (this.slot >= 0) this.assign(this.slot, k); pick(0, k); this.shots(false); });
+    $('tveil').addEventListener('pointerdown', () => this.shots(false));
     $('tmore').addEventListener('pointerdown', () => this.shots($('tshots').hidden));
     $('tpause').addEventListener('click', () => { if (!paused) togglePause(); });
     $('tcam').addEventListener('click', nextCamera);
@@ -5980,14 +5989,25 @@ const Touch = {
     for (const t of ['gesturestart', 'gesturechange', 'contextmenu']) document.addEventListener(t, stop, { passive: false });
     document.addEventListener('touchmove', e => { if (!e.target.closest('.body,#customb,.list,.opt,input')) stop(e); }, { passive: false });
     document.addEventListener('visibilitychange', () => { if (document.hidden) { this.release(); if (mode === 'game' && !paused && match.state !== 'over') togglePause(); Sound.sleep(true); } else Sound.sleep(false); });
-    addEventListener('orientationchange', () => { for (const t of [60, 350, 900]) setTimeout(() => { engine.resize(); view.snap = true; }, t); });
+    addEventListener('orientationchange', () => { this.box = null; for (const t of [60, 350, 900]) setTimeout(() => { engine.resize(); view.snap = true; }, t); });
     // Two fingers on the player zoom in the Customize screen.
     const pts = new Map(); let gap = 0; const span = () => { const [a, b] = [...pts.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
     canvas.addEventListener('pointerdown', e => { if (mode !== 'custom') { if (replay) endReplay(); return; } pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { gap = span(); drag = null; } });
     canvas.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { drag = null; const g = span(); zoomTo = clamp(zoomTo + (g - gap) / 220, 0, 1); if (!zoomAt) zoomAt = 1; gap = g; } });
     for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, e => { pts.delete(e.pointerId); drag = null; });
   },
-  shots(open) { document.getElementById('tshots').hidden = !open; },
+  shots(open) { const $ = id => document.getElementById(id); $('tshots').hidden = !open; if (!open && this.slot >= 0) { $('tq' + this.slot).classList.remove('edit'); this.slot = -1; $('tveil').hidden = $('tsay').hidden = true; if (mode === 'game' && $('pause').hidden) { this.release(); paused = false; } } },
+  change(i) { const $ = id => document.getElementById(id); this.release(); held[0] = {}; charge.fill(-1); this.slot = i; paused = true; $('tq' + i).classList.add('edit'); $('tsay').textContent = `Choose a shot to replace ${this.NAMES[opts.quick[i]]}`; $('tveil').hidden = $('tsay').hidden = false; this.shots(true); },
+  // Puts a shot on one of the four buttons. If it is on another one already, the two change places.
+  assign(i, k) { const q = opts.quick, j = q.indexOf(k); if (j >= 0) q[j] = q[i]; q[i] = k; save(); q.forEach((s, n) => { const b = document.getElementById('tq' + n); b.dataset.k = s; b.textContent = this.NAMES[s]; }); if (match) this.refresh(match.p[0].shot); },
+  // Zoom and shift that fit the whole court, from the top of the front wall to the back line, between the score and the buttons.
+  fit(eye, at) {
+    const W = innerWidth, H = innerHeight, key = W + '|' + H, $ = id => document.getElementById(id);
+    if (!this.box || this.box.key !== key) { const s = $('score').getBoundingClientRect(), p = $('tpad').getBoundingClientRect(), top = $('tpause').getBoundingClientRect().top; this.box = W < H * 0.8 ? { key, a: s.bottom + 8, b: p.top - 6, w: W / 2 - 6 } : { key, a: Math.max(8, top - 4), b: H - 8, w: W / 2 - 8 }; }
+    const B = this.box, dy = at[1] - eye[1], dz = at[2] - eye[2], dx = at[0] - eye[0], n = Math.hypot(dx, dy, dz), fx = dx / n, fy = dy / n, fz = dz / n, h = Math.hypot(fx, fz), rx = -fz / h, rz = fx / h, ux = -rz * fy, uy = rz * fx - rx * fz, uz = rx * fy;
+    let hi = -9, lo = 9, wide = 0; for (const [x, y, z] of COURT_EDGE) { const a = x - eye[0], b = y - eye[1], c = z - eye[2], d = a * fx + b * fy + c * fz, v = (a * ux + b * uy + c * uz) / d; hi = Math.max(hi, v); lo = Math.min(lo, v); wide = Math.max(wide, Math.abs(a * rx + c * rz) / d); }
+    const px = Math.min((B.b - B.a) / (hi - lo), B.w / wide), top = B.a + (B.b - B.a - px * (hi - lo)) * 0.3; this.sy = (H / 2 - hi * px - top) / H; return 2 * Math.atan(H / 2 / px) * 180 / Math.PI;
+  },
   refresh(shot) { if (!TOUCH) return; for (const b of document.querySelectorAll('#tpad .tq,#tshots button')) b.classList.toggle('sel', +b.dataset.k === shot); document.getElementById('tmore').textContent = SHOTS[shot].name; },
   serve(on) { if (this.serving !== on) { this.serving = on; const b = document.getElementById('thit'); b.textContent = on ? 'Serve' : 'Hit'; b.classList.toggle('serve', on); } },
   release() {},
@@ -6001,6 +6021,7 @@ const DEFAULT_ME = { name: 'You', country: 'pk', model: 'm3', hand: 'r', skin: '
 const me = store.get('me', DEFAULT_ME), opts = store.get('opts', { quality: 1, auto: true, fps: true, pace: 'natural', assist: 1, marker: true, camera: 0, ballColor: 'auto', ballSound: 'rubber', master: 0.9, ball: 1, crowd: 0.7, voice: 0.9, level: 1, venue: 1, bestOf: 3, target: 11, p1: 'me', p2: 'me2', foe: 'm14', slips: true, bigBall: false, music: 0.5, seen: false, v: 1, look: 'auto' });
 if (opts.v < 2) opts.ballColor = 'auto'; // white and black balls came in version 2
 if (opts.v < 3) Object.assign(opts, { v: 3, ballSound: 'auto' }); // the ball sound was measured from a real court in version 3
+if (!Array.isArray(opts.quick) || new Set(opts.quick).size !== 4 || !opts.quick.every(k => SHOTS[k])) opts.quick = [0, 1, 2, 4]; // the shots on the four touch buttons
 const me2 = store.get('me2', { ...DEFAULT_ME, name: 'Player 2', model: 'm1', skin: 'e8bda3', hair: '6b4423', shirt: '1553b5', accent: 'ffffff', pattern: 4, racket: '1553b5', shoe2: '1553b5' }), MINE = { me, me2 };
 for (const p of [me, me2]) for (const k in LOOK) if (p[k] === undefined) p[k] = LOOK[k];
 for (const m in MODELS) texture(m); // ready before anyone changes athlete
@@ -6052,14 +6073,14 @@ function moveCamera(dt, ball) {
     const wide = asp > 1.2, h = rigs[0].P.head, sc = rigs[0].scale, yw = 0.1 + spin, z = zoom, hx = (Math.sin(yw) * h.z + Math.cos(yw) * h.x * rigs[0].hand) * sc, up = TOUCH && !wide, d = lerp(3.7, 1.2, z) * (up ? 1.75 : 1), w = wide ? (TOUCH && innerHeight < 521 ? 0.177 * asp : 0.168) * d : 0, near = [[0, 0.92], [hx, h.y * sc + 0.03], [0, 1.22], [0, 0.42]][zoomAt], y = lerp(0.98, near[1], Math.min(1, z * 1.35)) - (wide ? 0 : (up ? 0.18 : 0.07) * d), x = lerp(0, near[0], z);
     g = [x + w * 0.8, y + lerp(0.37, 0.02, z), 5.2 + (zoomAt === 1 ? z * h.z * Math.cos(yw) * sc : 0) + d]; l = [x + w, y, 5.2]; f = 34; r = lr = 7; }
   else { view.orbit += dt * 0.16; g = [clamp(ball.x * 0.3 + Math.sin(view.orbit + 0.5) * 4.6, court.v.glass ? -9 : -2.5, court.v.glass ? 9 : 2.5), 1.9, 11.2 + Math.cos(view.orbit) * 0.8]; l = [ball.x * 0.55 + mx * 0.25, 0.95, lerp(mz, ball.z, 0.4)]; f = 42; r = 2.2; lr = 3.4; }
-  const tall = asp < 0.8 && mode === 'game'; if (tall && m === 0) { g[1] = 12.5; g[2] = 15.4; l[1] = 0; l[2] += 0.9; }
-  if (m === 0 || m === 'replay') f *= clamp(1.62 / Math.max(asp, 0.5), 1, 1.7);
+  const tall = asp < 0.8 && mode === 'game'; const fit = TOUCH && m === 0 && mode === 'game'; if (fit && tall) { g[1] = 10.5; g[2] = 16.2; l[1] = 0; l[2] += 0.6; }
+  if (fit) f = Touch.fit(g, l); else if (m === 0 || m === 'replay') f *= clamp(1.62 / Math.max(asp, 0.5), 1, 1.7);
   const k = view.snap ? 1 : 1 - Math.exp(-r * dt), q = view.snap ? 1 : 1 - Math.exp(-lr * dt); view.snap = false;
   view.x = lerp(view.x, g[0], k); view.y = lerp(view.y, g[1], k); view.z = lerp(view.z, g[2], k); view.lx = lerp(view.lx, l[0], q); view.ly = lerp(view.ly, l[1], q); view.lz = lerp(view.lz, l[2], q); view.fov = lerp(view.fov, f, k);
-  shiftView(mode === 'menu' && asp > 1 ? -0.15 : 0, tall ? 0.1 : 0); cam.position.set(view.x, view.y, view.z); cam.lookAt(view.lx, view.ly, view.lz); if (Math.abs(cam.fov - view.fov) > 0.01 || cam.aspect !== asp) { cam.fov = view.fov; cam.aspect = asp; cam.updateProjectionMatrix(); }
+  shiftView(mode === 'menu' && asp > 1 ? -0.15 : 0, fit ? Touch.sy : 0); cam.position.set(view.x, view.y, view.z); cam.lookAt(view.lx, view.ly, view.lz); if (Math.abs(cam.fov - view.fov) > 0.01 || cam.aspect !== asp) { cam.fov = view.fov; cam.aspect = asp; cam.updateProjectionMatrix(); }
 }
 
-let shiftKey = ''; function shiftView(k, y = 0) { const key = k + '|' + y + '|' + innerWidth + '|' + innerHeight; if (key === shiftKey) return; shiftKey = key; k || y ? cam.setViewOffset(innerWidth, innerHeight, innerWidth * k, innerHeight * y, innerWidth, innerHeight) : cam.clearViewOffset(); }
+let shiftKey = ''; function shiftView(k, y = 0) { y = Math.round(y * 2000) / 2000; const key = k + '|' + y + '|' + innerWidth + '|' + innerHeight; if (key === shiftKey) return; shiftKey = key; k || y ? cam.setViewOffset(innerWidth, innerHeight, innerWidth * k, innerHeight * y, innerWidth, innerHeight) : cam.clearViewOffset(); }
 // Stands the athletes inside the .stage boxes of the player cards.
 function stageCamera() {
   const els = [...$(mode).querySelectorAll('.stage')], H = innerHeight, asp = innerWidth / H, t = Math.tan(17 * Math.PI / 180); if (!els.length) return; const b = els.map(e => e.getBoundingClientRect()), D = 2.08 * H / (Math.max(b[0].height, 60) * 2 * t), y = 0.96 + ((b[0].top + b[0].height / 2) / H * 2 - 1) * D * t;
@@ -6128,7 +6149,7 @@ function draw(f, dt) {
   const alone = mode === 'custom' || mode === 'pick', stage = mode === 'setup' || mode === 'pick'; if (court.root.visible === stage) { court.root.visible = !stage; scene.background.set(stage ? '#070d16' : court.v.bg); if (!stage) lightUp(); }
   if (mode === 'menu' && (view.t += dt) > 14 && match.state === 'ready') { view.t = 0; const c = [2, 'replay', 0]; view.demo = c[Math.random() * 3 | 0]; view.snap = true; }
   rigs[1].show(!alone); rigs[0].show(true); rigs[0].pose(snaps[0], adt); if (!alone) rigs[1].pose(snaps[1], adt);
-  moveCamera(dt, ballAt); drawBall(); hud(dt); SUN_VIEW.copy(sun.position).normalize().transformDirection(cam.matrixWorldInverse); FX.render(cam, adt, court);
+  moveCamera(dt, ballAt); court.overhead.visible = cam.position.y < 8; drawBall(); hud(dt); SUN_VIEW.copy(sun.position).normalize().transformDirection(cam.matrixWorldInverse); FX.render(cam, adt, court);
 }
 function drawBall() {
   const on = ballAt.y >= 0, b = ballAt; ballMesh.visible = ballShadow.visible = on; spot.visible = !!(on && replay && replay.at && replay.i >= replay.hit); if (spot.visible) { spot.position.set(replay.at.x, replay.at.y, replay.at.z); spot.quaternion.copy(cam.quaternion); } trail.visible = false; marker.visible = false; if (!on) return;
@@ -6289,8 +6310,9 @@ function randomLook() {
 }
 function drawSettings() {
   const r = $('settingsb'), vol = (k, l) => `<label class="rg"><span>${l}</span><input type="range" id="v_${k}" min="0" max="1" step="0.05" value="${opts[k]}"><output>${Math.round(opts[k] * 100)}%</output></label>`;
-  r.innerHTML = `<div class="cols"><div><h2>Ball</h2><h3>Ball sound</h3>${seg('xsnd', Object.entries(BALL_SOUNDS).map(([k, b]) => [k, b.name]), opts.ballSound)}<h3>Ball pace</h3>${seg('xpac', Object.entries(PACES).map(([k, p]) => [k, p.name]), opts.pace)}<p class="note">Original is the speed of the Windows game.</p><h3>Ball colour</h3>${seg('xcol', Object.entries(BALLS).map(([k, b]) => [k, b[0]]), opts.ballColor)}<p class="note">Match the court is white on glass courts and black on the others.</p><h3>Ball size</h3>${seg('xbig', [[false, 'Real'], [true, 'Easier to see']], opts.bigBall)}<h2>Referee</h2><h3>Very close line calls</h3>${seg('xsli', [[true, 'Sometimes wrong, so worth a challenge'], [false, 'Always right']], opts.slips)}<h2>Playing help</h2><h3>Movement help</h3>${seg('xass', [[0, 'Off'], [1, TOUCH ? 'When your thumb is off' : 'When no key is held'], [2, 'Always']], opts.assist)}<h3>Yellow ring where the ball will be</h3>${seg('xmar', [[true, 'On'], [false, 'Off']], opts.marker)}</div>
+  r.innerHTML = `<div class="cols"><div><h2>Ball</h2><h3>Ball sound</h3>${seg('xsnd', Object.entries(BALL_SOUNDS).map(([k, b]) => [k, b.name]), opts.ballSound)}<h3>Ball pace</h3>${seg('xpac', Object.entries(PACES).map(([k, p]) => [k, p.name]), opts.pace)}<p class="note">Original is the speed of the Windows game.</p><h3>Ball colour</h3>${seg('xcol', Object.entries(BALLS).map(([k, b]) => [k, b[0]]), opts.ballColor)}<p class="note">Match the court is white on glass courts and black on the others.</p><h3>Ball size</h3>${seg('xbig', [[false, 'Real'], [true, 'Easier to see']], opts.bigBall)}<h2>Referee</h2><h3>Very close line calls</h3>${seg('xsli', [[true, 'Sometimes wrong, so worth a challenge'], [false, 'Always right']], opts.slips)}<h2>Playing help</h2><h3>Movement help</h3>${seg('xass', [[0, 'Off'], [1, TOUCH ? 'When your thumb is off' : 'When no key is held'], [2, 'Always']], opts.assist)}${TOUCH ? `<h3>Four main shot buttons</h3><div class="qs">${opts.quick.map((q, i) => `<select data-q="${i}" aria-label="Shot button ${i + 1}">${SHOTS.map((s, k) => `<option value="${k}" ${k === q ? 'selected' : ''}>${s.name}</option>`).join('')}</select>`).join('')}</div><p class="note">In a match, touch and hold a shot button to change it.</p>` : ''}<h3>Yellow ring where the ball will be</h3>${seg('xmar', [[true, 'On'], [false, 'Off']], opts.marker)}</div>
   <div><h2>Graphics</h2><h3>Quality</h3>${seg('xqua', [[0, 'Low'], [1, 'Medium'], [2, 'High']], opts.quality)}<p class="note">${TOUCH ? 'Medium suits most iPhones.' : 'Medium is meant for a 7th gen i5.'} High adds sharper reflections, softer shadows, denser light beams and a fuller crowd. Low turns the new effects off.</p><h3>Colour style</h3>${seg('xlok', Object.entries(GRADES), opts.look)}<h3>Hold 60 FPS by lowering sharpness and effects when needed</h3>${seg('xaut', [[true, 'On'], [false, 'Off']], opts.auto)}<h3>Frame rate counter</h3>${seg('xfps', [[true, 'On'], [false, 'Off']], opts.fps)}<h2>Volume</h2>${vol('master', 'Everything')}${vol('ball', 'Ball and racket')}${vol('crowd', 'Crowd')}${vol('voice', 'Referee')}${vol('music', 'Menu music')}</div></div>`;
+  r.querySelectorAll('[data-q]').forEach(e => e.onchange = () => { Touch.assign(+e.dataset.q, +e.value); r.querySelectorAll('[data-q]').forEach(x => x.value = opts.quick[x.dataset.q]); });
   const B = v => v === 'true'; bindSeg(r, 'xsnd', v => { Sound.start(); Sound.style = opts.ballSound = v; Sound.makeBall(VENUES[opts.venue].glass); Sound.racket(110, 0.9); setTimeout(() => Sound.surface('front', 20), 380); setTimeout(() => Sound.surface('floor', 8), 950); }); bindSeg(r, 'xbig', v => opts.bigBall = B(v)); bindSeg(r, 'xsli', v => { opts.slips = B(v); if (match) match.slips = B(v) && !match.loop; });
   bindSeg(r, 'xpac', v => { opts.pace = v; setPace(v); }); bindSeg(r, 'xcol', v => { opts.ballColor = v; setCourt(court.style); }); bindSeg(r, 'xass', v => { opts.assist = +v; if (match) match.assist = +v; }); bindSeg(r, 'xmar', v => opts.marker = B(v)); bindSeg(r, 'xqua', v => { opts.quality = +v; FX.trim = 0; setCourt(court.style); }); bindSeg(r, 'xlok', v => { FX.look = opts.look = v; FX.grade(); }); bindSeg(r, 'xaut', v => { opts.auto = engine.auto = B(v); engine.scale = 1; engine.resize(); }); bindSeg(r, 'xfps', v => { opts.fps = B(v); fpsT = 0; });
   for (const k of ['master', 'ball', 'crowd', 'voice', 'music']) $('v_' + k).oninput = e => { Sound.start(); opts[k] = Sound.vol[k] = +e.target.value; e.target.nextElementSibling.textContent = Math.round(opts[k] * 100) + '%'; Sound.apply(); save(); };
@@ -6312,9 +6334,11 @@ const engine = new Engine(renderer, { step, draw, ease: undo => FX.ease(undo), .
 (() => {
   const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1, app = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
   const p = document.createElement('p'); p.id = 'offline'; p.setAttribute('role', 'status'); document.getElementById('menu').append(p); const say = t => p.textContent = t;
-  const ready = () => say(app ? 'Saved. Plays with no internet.' : iphone ? 'To install: tap Share, then Add to Home Screen.' : 'Saved. Opens with no internet.');
+  const had = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+  const ready = () => say('Version 8. ' + (app ? 'Saved. Plays with no internet.' : iphone ? 'To install: tap Share, then Add to Home Screen.' : 'Saved. Opens with no internet.'));
   if (!('serviceWorker' in navigator)) return;
   say(navigator.serviceWorker.controller ? '' : 'Saving the game for offline play. Stay online.');
+  if (had) navigator.serviceWorker.addEventListener('controllerchange', () => say('A new version is saved. Close the game and open it again.'));
   navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(ready).catch(() => say(navigator.onLine === false ? '' : 'Could not save for offline play. Reload to try again.'));
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 })();
